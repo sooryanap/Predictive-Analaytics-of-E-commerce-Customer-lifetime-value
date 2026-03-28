@@ -1,0 +1,72 @@
+================================================================================
+CLV PREDICTION MODEL COMPARISON REPORT
+Dissertation: Predictive Analytics for E-commerce Customer Lifetime Value
+================================================================================
+
+1. OVERALL MODEL COMPARISON
+--------------------------------------------------------------------------------
+        Model  accuracy  precision_weighted  recall_weighted  f1_weighted  roc_auc_ovr  precision_macro  recall_macro  f1_macro
+ RFM Baseline  0.582433            0.509583         0.582433     0.529835          NaN         0.308912      0.364712  0.325792
+Random Forest  0.994369            0.994371         0.994369     0.994369     0.999931         0.995170      0.993111  0.994133
+      XGBoost  0.995575            0.995576         0.995575     0.995575     0.999947         0.996254      0.995134  0.995693
+
+2. IMPROVEMENT OVER BASELINE (RFM)
+--------------------------------------------------------------------------------
+        Model  accuracy_improvement_%  precision_weighted_improvement_%  recall_weighted_improvement_%  f1_weighted_improvement_%
+Random Forest                   70.73                             95.13                          70.73                      87.68
+      XGBoost                   70.93                             95.37                          70.93                      87.90
+
+3. BEST PERFORMING MODEL
+--------------------------------------------------------------------------------
+Model: XGBoost
+Accuracy: 0.9956
+
+
+4. DETAILED METRICS PER MODEL
+--------------------------------------------------------------------------------
+
+RFM Baseline:
+----------------------------------------
+              precision    recall  f1-score   support
+
+        High       0.46      0.78      0.58      7183
+         Low       0.00      0.00      0.00       391
+      Medium       0.00      0.00      0.00      3510
+     Premium       0.78      0.68      0.73      8805
+
+    accuracy                           0.58     19889
+   macro avg       0.31      0.36      0.33     19889
+weighted avg       0.51      0.58      0.53     19889
+
+
+Random Forest:
+----------------------------------------
+              precision    recall  f1-score   support
+
+        High       0.99      0.99      0.99      7183
+         Low       1.00      0.99      0.99       391
+      Medium       0.99      0.99      0.99      3510
+     Premium       1.00      1.00      1.00      8805
+
+    accuracy                           0.99     19889
+   macro avg       1.00      0.99      0.99     19889
+weighted avg       0.99      0.99      0.99     19889
+
+
+XGBoost:
+----------------------------------------
+              precision    recall  f1-score   support
+
+        High       0.99      0.99      0.99      7183
+         Low       1.00      0.99      1.00       391
+      Medium       0.99      0.99      0.99      3510
+     Premium       1.00      1.00      1.00      8805
+
+    accuracy                           1.00     19889
+   macro avg       1.00      1.00      1.00     19889
+weighted avg       1.00      1.00      1.00     19889
+
+
+================================================================================
+END OF REPORT
+================================================================================

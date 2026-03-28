@@ -1,0 +1,120 @@
+
+
+# Data Configuration
+data:
+  kaggle:
+    dataset: "olistbr/brazilian-ecommerce"
+    download_path: "data/raw"
+  
+  raw_files:
+    - "olist_customers_dataset.csv"
+    - "olist_orders_dataset.csv"
+    - "olist_order_items_dataset.csv"
+    - "olist_order_payments_dataset.csv"
+    - "olist_order_reviews_dataset.csv"
+    - "olist_products_dataset.csv"
+    - "olist_sellers_dataset.csv"
+    - "olist_geolocation_dataset.csv"
+    - "product_category_name_translation.csv"
+  
+  processed:
+    master_dataset: "data/processed/master_customer_dataset.csv"
+    features_dataset: "data/processed/customer_features.csv"
+    rfm_dataset: "data/processed/rfm_segments.csv"
+    clv_dataset: "data/processed/clv_labels.csv"
+
+# Feature Engineering
+features:
+  # RFM Analysis
+  rfm:
+    recency_periods: [30, 90, 180, 365]  # days
+    frequency_bins: [1, 2, 5, 10]  # Will add infinity automatically
+    monetary_quantiles: [0.25, 0.50, 0.75]
+  
+  # Engagement Metrics
+  engagement:
+    review_score_weight: 0.3
+    delivery_performance_weight: 0.2
+    payment_diversity_weight: 0.2
+    product_diversity_weight: 0.3
+  
+  # CLV Calculation
+  clv:
+    prediction_period_days: 365
+    discount_rate: 0.10
+    segments: ["Low", "Medium", "High", "Premium"]
+    thresholds: [100, 500, 1500]  # BRL
+
+# Model Configuration
+models:
+  baseline:
+    name: "RFM Segmentation"
+    method: "rule_based"
+  
+  random_forest:
+    n_estimators: 200
+    max_depth: 15
+    min_samples_split: 10
+    min_samples_leaf: 5
+    random_state: 42
+    n_jobs: -1
+  
+  xgboost:
+    n_estimators: 200
+    max_depth: 8
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  
+  neural_network:
+    hidden_layers: [128, 64, 32]
+    dropout_rate: 0.3
+    learning_rate: 0.001
+    batch_size: 64
+    epochs: 100
+    early_stopping_patience: 15
+    random_state: 42
+
+# Training Configuration
+training:
+  test_size: 0.2
+  validation_size: 0.2
+  cross_validation_folds: 5
+  random_state: 42
+  stratify: true
+
+# Evaluation Metrics
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "mean_absolute_error"
+    - "root_mean_squared_error"
+  
+  target_improvement: 0.20  # 20% improvement target over baseline
+
+# Business Metrics
+business:
+  target_metrics:
+    marketing_roi_improvement: 0.25  # 25%
+    customer_acquisition_cost_reduction: 0.35  # 35%
+    accuracy_target: 0.80  # 80%
+    baseline_accuracy: 0.65  # 65%
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/clv_prediction.log"
+  console: true
+
+# Output Paths
+outputs:
+  models: "outputs/models"
+  reports: "outputs/reports"
+  visualizations: "outputs/visualizations"
+  metrics: "outputs/metrics.json"
